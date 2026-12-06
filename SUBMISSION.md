@@ -1,9 +1,9 @@
 # Problem 3 — Adversarial Market-Making Agent
 
-**Candidate Name:** [Full Name]  
-**Institution & Roll Identifier:** [College Name | Roll Number]  
-**GitHub Repository Link:** [URL]  
-**Target Commit Hash:** [7–40 character SHA]
+**Candidate Name:** Hema Durga Siri  
+**Institution & Roll Identifier:** VIT-AP University | 23BCB7220  
+**GitHub Repository Link:** https://github.com/sirinallapati-ux/yubi-market-making-agent  
+**Target Commit Hash:** af90b66daf01154baf833412dc157981ec002a92
 
 ## 1. Problem Definition
 The objective is to design an automated market-making agent that provides
