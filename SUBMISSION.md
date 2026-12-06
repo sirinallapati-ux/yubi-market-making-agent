@@ -3,7 +3,7 @@
 **Candidate Name:** Hema Durga Siri  
 **Institution & Roll Identifier:** VIT-AP University | 23BCB7220  
 **GitHub Repository Link:** https://github.com/sirinallapati-ux/yubi-market-making-agent  
-**Target Commit Hash:** af90b66daf01154baf833412dc157981ec002a92
+**Target Commit Hash:** b59113707020b7d026bc0c88fc4a36aa11cbac75
 
 ## 1. Problem Definition
 The objective is to design an automated market-making agent that provides
