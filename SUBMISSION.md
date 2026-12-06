@@ -1,0 +1,71 @@
+# Problem 3 — Adversarial Market-Making Agent
+
+**Candidate Name:** [Full Name]  
+**Institution & Roll Identifier:** [College Name | Roll Number]  
+**GitHub Repository Link:** [URL]  
+**Target Commit Hash:** [7–40 character SHA]
+
+## 1. Problem Definition
+The objective is to design an automated market-making agent that provides
+two-sided quotes while managing inventory and exposure to adverse order flow.
+This submission implements a prototype evaluated against a deterministic
+synthetic market included in the repository.
+
+## 2. Solution Approach with Use Case
+At each simulation step, the market updates its reference mid-price and emits
+market-toxicity and order-direction signals. The agent calculates a bid and ask,
+then the simulator determines whether an incoming order interacts with either
+side. The agent records fills, cash, inventory, and mark-to-market equity.
+
+The design uses an inventory-aware reservation price and widens the quoted
+spread when the supplied toxicity or volatility estimate rises. This prioritizes
+a transparent, testable baseline over a complex strategy that cannot be
+validated in the available environment.
+
+## 3. User Interface Design
+The prototype is command-line based. Running the module prints a JSON summary
+containing steps, fills, ending inventory, cash, reference price, and
+mark-to-market P&L.
+
+## 4. System Architecture & Technical Approach
+The implementation is split into three modules: `agent.py` owns quoting,
+inventory limits, fill accounting and valuation; `market.py` generates seeded
+synthetic price and order-flow events; `main.py` orchestrates the simulation
+and checks invariants. Python's standard library is used, avoiding third-party
+runtime dependencies.
+
+The reservation price is:
+`mid_price - inventory * inventory_skew`.
+The half-spread includes a base component plus non-negative volatility and
+toxicity adjustments. The inventory limit is enforced before every fill.
+
+## 5. Invariants, Concurrency & Edge Conditions
+The simulation checks that bid is below ask and inventory remains within the
+configured position limit after each step. Fill execution rejects non-positive
+quantities, invalid sides, and fills that would breach the position limit.
+Tests cover quote ordering, toxicity spread widening, inventory limits, cash
+accounting, and deterministic simulation output. The current simulator is
+single-threaded; concurrent order handling is outside this prototype's scope.
+
+## 6. Empirical Benchmarks & Performance Metrics
+The executable reports fill count, final inventory, final cash, final reference
+price, and mark-to-market P&L for a seeded run. Record the actual output from
+your final run here. No latency or throughput claims are made because no
+production exchange adapter or statistically broad benchmark harness is
+included.
+
+## 7. Trade-Off Analysis & Scalability Limits
+The strategy is intentionally simple and explainable. A fixed inventory skew
+and heuristic toxicity widening are easy to test but may underperform adaptive
+or statistically calibrated approaches. The synthetic simulator does not
+model queue priority, partial fills, fees, latency, hidden liquidity, or a full
+limit-order book. A production extension would add event-driven order-book
+state, calibrated toxicity estimation, fee-aware optimization, and latency
+measurement.
+
+## 8. AI Assistance Audit Log
+AI assistance was used to help scaffold the Python project, suggest module
+boundaries, draft tests and documentation. All generated code must be reviewed
+and tested by the candidate. Any defects found during review should be recorded
+here with the diagnosis and correction actually made. Do not claim tests or
+benchmarks passed unless you ran them and observed the result.
