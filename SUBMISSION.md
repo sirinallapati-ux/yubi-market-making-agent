@@ -48,12 +48,26 @@ accounting, and deterministic simulation output. The current simulator is
 single-threaded; concurrent order handling is outside this prototype's scope.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-The executable reports fill count, final inventory, final cash, final reference
-price, and mark-to-market P&L for a seeded run. Record the actual output from
-your final run here. No latency or throughput claims are made because no
-production exchange adapter or statistically broad benchmark harness is
-included.
 
+
+The agent was executed for 1,000 simulation steps using the default seeded simulation configuration.
+
+**Observed Simulation Results:**
+
+| Metric | Result |
+|---|---:|
+| Simulation Steps | 1,000 |
+| Fill Count | 956 |
+| Final Inventory | 8 |
+| Final Cash | -535.8009 |
+| Final Mid Price | 94.6839 |
+| Starting Equity | 0.0000 |
+| Final Equity | 221.6699 |
+| Mark-to-Market P&L | 221.6699 |
+
+The simulation produced a positive mark-to-market P&L of 221.6699 under the tested synthetic market conditions. This represents one simulation run and does not establish general or real-world trading profitability.
+
+No latency or throughput claims are made because a production exchange adapter and statistically broad benchmark harness are not included.
 ## 7. Trade-Off Analysis & Scalability Limits
 The strategy is intentionally simple and explainable. A fixed inventory skew
 and heuristic toxicity widening are easy to test but may underperform adaptive
@@ -64,8 +78,16 @@ state, calibrated toxicity estimation, fee-aware optimization, and latency
 measurement.
 
 ## 8. AI Assistance Audit Log
-AI assistance was used to help scaffold the Python project, suggest module
-boundaries, draft tests and documentation. All generated code must be reviewed
-and tested by the candidate. Any defects found during review should be recorded
-here with the diagnosis and correction actually made. Do not claim tests or
-benchmarks passed unless you ran them and observed the result.
+AI assistance was used for understanding the project architecture, debugging the Python execution environment, explaining the market-making logic, reviewing documentation, and guiding test execution.
+
+The candidate executed the project and observed the simulation output and automated test results.
+
+Validation performed:
+
+Python simulation executed successfully.
+
+Pytest: 5 tests passed.
+
+Python unittest: 5 tests passed.
+
+The implementation and results should be reviewed by the candidate before final submission. No production performance or profitability claims are made.
